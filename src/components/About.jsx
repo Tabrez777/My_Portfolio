@@ -24,7 +24,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
-import aboutPortrait from '../assets/about.png';
+import aboutPortrait from '../assets/about.jpg';
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
@@ -309,6 +309,8 @@ const PortraitDossierCard = ({ isInView }) => {
         <img
           src={aboutPortrait}
           alt="Mohammad Taffique holding a laptop in a modern office"
+          loading="lazy"
+          decoding="async"
           draggable={false}
           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
         />
@@ -587,7 +589,7 @@ const NarrativeDossierCard = ({
 
 const About = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.08 });
+  const isInView = useInView(sectionRef, { once: true, amount: 'some' });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeChapterId, setActiveChapterId] = useState(CHAPTERS[0].id);

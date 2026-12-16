@@ -22,7 +22,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import Adobe from '../assets/Adobe.png';
+import Adobe from '../assets/Adobe.jpg';
 import gdg from '../assets/gdg.jpg';
 import ignithon from '../assets/ignithon.jpg';
 
@@ -319,6 +319,8 @@ const DeckCard = ({
         <img
           src={cert.image}
           alt={`${cert.title} certificate issued by ${cert.issuer}`}
+          loading="lazy"
+          decoding="async"
           draggable={false}
           className="w-full h-full object-cover"
         />
@@ -661,7 +663,7 @@ const CertificateLightbox = ({ cert, onClose, onPrev, onNext }) => {
 
 const Certificate = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const isInView = useInView(sectionRef, { once: true, amount: 'some' });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -869,6 +871,8 @@ const Certificate = () => {
                       src={cert.image}
                       alt=""
                       aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>

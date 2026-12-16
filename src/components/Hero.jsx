@@ -298,6 +298,8 @@ const HeroVisualStage = () => {
           <img
             src={heroPortrait}
             alt="Mohammad Taffique portrait"
+            fetchPriority="high"
+            decoding="async"
             draggable={false}
             className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           />

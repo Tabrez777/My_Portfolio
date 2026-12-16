@@ -596,7 +596,7 @@ const SkillBentoCard = ({
 
 const Skills = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const isInView = useInView(sectionRef, { once: true, amount: 'some' });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeCategory, setActiveCategory] = useState('All');

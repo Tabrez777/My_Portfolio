@@ -170,6 +170,8 @@ const BrowserPreviewFrame = ({ project, onInspect }) => {
           <img
             src={project.image}
             alt={`${project.title} live interface screenshot`}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
 
@@ -488,7 +490,7 @@ const ProjectLightbox = ({ project, onClose, onPrev, onNext }) => {
 const Projects = () => {
   const sectionRef = useRef(null);
   const spineRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const isInView = useInView(sectionRef, { once: true, amount: 'some' });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeCategory, setActiveCategory] = useState('All');
